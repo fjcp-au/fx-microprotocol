@@ -1,0 +1,9 @@
+# ---
+# description: "list the active agents of a microspace of this macrospace, under FXMacroscope: each one's name, macromail address, who started it, role, provider/model and state. an agent that works on a file (an editor or viewer's agent) shows `file PATH`, the file's path in its microspace; its address (CODE/NAME) can be mailed like any other agent's. `microspace` `all` lists the whole macrospace in one call; a microspace that isn't one of the macrospace's is refused."
+# when: you need to know which agents are active, or an agent's address
+# asks-harness: line
+# args:
+#   - name: microspace
+#     arg-type: string
+#     description: "the microspace: a macromail code (e.g. `arch`) or a path of the macrospace; `all` for every microspace of the macrospace, grouped by microspace; omitted, your own"
+# ---

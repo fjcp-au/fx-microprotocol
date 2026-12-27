@@ -1,0 +1,10 @@
+# ---
+# description: "let an agent you stopped (stop-agent-after-turn) carry on, under FXMacroscope: it takes its waiting mail and messages again. only a stop you asked for can be lifted this way; the harness refuses the rest."
+# when: an agent you stopped should carry on
+# asks-harness: line
+# args:
+#   - name: agent
+#     arg-type: string
+#     required: true
+#     description: "the agent's macromail address, CODE/NAME"
+# ---

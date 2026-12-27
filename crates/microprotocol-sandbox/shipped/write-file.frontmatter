@@ -1,0 +1,20 @@
+# ---
+# description: create or overwrite a UTF-8 text file; parent directories must exist. overwriting an existing file needs expected_sha, and a mismatch refuses the write.
+# when: you create a file or replace a whole file's content
+# args:
+#   - name: path
+#     arg-type: string
+#     required: true
+#     description: file path (absolute, relative, or rooted, e.g. `$/`, `~/`, `$(macrospace)/`, `$(tmp)/`).
+#   - name: content
+#     arg-type: string
+#     required: true
+#     description: the full content.
+#   - name: expected_sha
+#     arg-type: string
+#     description: sha256 prefix (12 hex) of the file's current content, from read-file or a receipt. required to overwrite.
+#   - name: append
+#     arg-type: boolean
+#     description: append instead of overwrite (default false); the sha check covers the pre-append state.
+# timeout: 120
+# ---

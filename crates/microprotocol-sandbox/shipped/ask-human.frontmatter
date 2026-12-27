@@ -1,0 +1,10 @@
+# ---
+# description: ask the human to do something only a human can do --- edit files, run commands, or make judgement calls. their reply comes back to you verbatim.
+# when: you need the human to do or decide something no tool can
+# asks-harness: human
+# args:
+#   - name: request
+#     arg-type: string
+#     required: true
+#     description: what you need the human to do or report.
+# ---

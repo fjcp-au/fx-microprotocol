@@ -1,0 +1,29 @@
+#
+# This is the *microspace-level* config for *fx-microharness* (MICA) in a *scratch microspace*
+#
+# Made by `fx-microharness --scratch` or the macro harness's `scratch-new`, from fx-microprotocol's scratch
+# template (docs/scratch.md). Tier 3 of the config: it overrides the shipped defaults and your
+# $(user-config)/microspace.local.toml key by key, and its [toolbox] rules run before theirs. Edit it freely:
+# it is this scratch microspace's own.
+format  = "fx-microspace-config"
+version = 2
+
+[toolbox]
+rules = [
+    # Allow read-write access to selected microspace-level files of MICA's
+    { action = "allow", op = "files-*",     path = "$(microspace-config)/AGENTS.md"                    },
+    { action = "allow", op = "files-*",     path = "$(microspace-config)/AGENTS.local.md", missing="ok" },
+    { action = "allow", op = "files-*",     path = "$(microspace-config)/rules/",          missing="ok" },
+    { action = "allow", op = "files-*",     path = "$(microspace-config)/skills/",         missing="ok" },
+    { action = "allow", op = "files-*",     path = "$(microspace-config)/transfer/",       missing="ok" },
+
+    # Allow read-only access to the rest of the microspace-level files of MICA's
+    { action = "allow", op = "files-read",  path = "$(microspace-config)/" },
+    { action = "deny",  op = "files-write", path = "$(microspace-config)/" },
+
+    # Allow read-write access to the rest of the scratch microspace
+    { action = "allow", op = "files-*",     path = "$/" },
+]
+
+[toolbox.env]
+TMPDIR = { path = "$/tmp/", override = "ok" }

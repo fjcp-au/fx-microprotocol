@@ -1,0 +1,19 @@
+[package]
+name        = "microprotocol-sandbox"
+description = "the sandbox code of fx-microprotocol: the policy chain, the toolbox config tiers, curated-script metadata and loading, the proxy's rule lines"
+version.workspace      = true
+edition.workspace      = true
+rust-version.workspace = true
+license.workspace      = true
+
+[dependencies]
+microprotocol-util = { workspace = true }
+regex              = { workspace = true }
+serde              = { workspace = true }
+serde_json         = { workspace = true }
+sha2               = { workspace = true }
+toml               = { workspace = true }
+yaml-rust2         = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }

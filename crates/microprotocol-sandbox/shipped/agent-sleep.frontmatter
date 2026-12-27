@@ -1,0 +1,9 @@
+# ---
+# description: "put an agent to sleep until a message wakes it, under FXMacroscope."
+# when: an agent should sleep until a message wakes it
+# asks-harness: line
+# args:
+#   - name: agent
+#     arg-type: string
+#     description: "the agent: CODE/NAME, or NAME in this microspace; omit for this agent"
+# ---

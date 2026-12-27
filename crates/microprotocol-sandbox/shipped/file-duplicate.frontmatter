@@ -1,0 +1,14 @@
+# ---
+# description: copy a file to a new path in the microspace (its folder must exist), keeping permissions. refused onto an existing file, outside the microspace, or where the sandbox rules forbid the read or write. the copy has no conversation until opened.
+# when: you need a copy of a file at a new path in the microspace
+# args:
+#   - name: path
+#     arg-type: string
+#     required: true
+#     description: the file to copy (absolute, relative, or rooted, e.g. `$/`, `~/`, `$(macrospace)/`, `$(tmp)/`).
+#   - name: to
+#     arg-type: string
+#     required: true
+#     description: the copy's path, same forms.
+# timeout: 30
+# ---

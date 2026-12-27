@@ -1,0 +1,18 @@
+# ---
+# description: "show the human a program's output or a file as it is, as a card under this call: `command` runs as run-shell does (no filter, head or tail; ANSI colours stripped), `path` reads a file. `format` 'markdown' (default) renders it, 'text' shows it as written. capped at 32 KiB, the head kept. you get the same text: don't retype it in your reply."
+# when: the human should read a program's output or a file as it is
+# args:
+#   - name: command
+#     arg-type: string
+#     description: "the shell command to run, as run-shell takes it; give this or `path`"
+#   - name: path
+#     arg-type: string
+#     description: "the file to show, as read-file takes a path; give this or `command`"
+#   - name: format
+#     arg-type: string
+#     description: "markdown (default) renders it; text shows it as written, in monospace"
+#   - name: timeout
+#     arg-type: integer
+#     description: seconds to wait for the command (default 60)
+# timeout: 120
+# ---

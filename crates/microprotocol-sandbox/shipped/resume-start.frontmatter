@@ -1,0 +1,10 @@
+# ---
+# description: "start an agent the Resumer holds or has queued, under FXMacroscope: a named one starts now (past the pace, the heat and the pacer), with none named every held agent is released as the Resumer's `all` does (the age, crash-loop and other holds too). the human is asked y/N. answers with what each agent is now: starting, or held and why."
+# when: an agent waits in the Resumer (queued or held) and should start now
+# asks-harness: line
+# approve: true
+# args:
+#   - name: agent
+#     arg-type: string
+#     description: "the agent to start, named as for a stop: its macromail address CODE/NAME, or NAME in your own microspace; omitted, all of them"
+# ---

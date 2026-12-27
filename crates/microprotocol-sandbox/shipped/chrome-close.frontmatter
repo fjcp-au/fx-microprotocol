@@ -1,0 +1,9 @@
+# ---
+# description: "close a tab of the real Chrome, or with no tab every tab and quit Chrome and its broker. unsandboxed only (there is no sandboxed form): every call needs the human's approval, and no five-minute pass covers it."
+# when: you are done with the signed-in Chrome, or with one of its tabs
+# args:
+#   - name: tab
+#     arg-type: string
+#     description: the tab's id (default every tab, and quit Chrome).
+# timeout: 60
+# ---

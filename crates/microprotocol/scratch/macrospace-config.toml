@@ -1,0 +1,8 @@
+#
+# This is the *macrospace-level* config of the *scratch macrospace*: ad hoc conversations, each in a scratch
+# microspace of its own (a folder here), served by every macro harness beside the macrospace it was opened on.
+#
+# Made on first use by `fx-microharness --scratch` or the macro harness's `scratch-new`, from fx-microprotocol's
+# scratch template (docs/scratch.md). Its microspaces' settings are each one's own `.microspace/config.toml`.
+format  = "fx-macrospace-config"
+version = 2

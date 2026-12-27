@@ -1,0 +1,22 @@
+# ---
+# description: "GET a web page or API endpoint. pages come back as markdown (JSON pretty-printed; SVG/XML verbatim); format=raw gives exact bytes. a denied host returns HTTP 403 naming the [toolbox] network rule to add to config.toml. paged like read-file."
+# when: you need the content of a web page or API endpoint at a known URL
+# args:
+#   - name: url
+#     arg-type: string
+#     required: true
+#     description: http/https URL (use read-file for local paths).
+#   - name: format
+#     arg-type: string
+#     description: "'markdown' (default) or 'raw' (exact bytes, for SVG/XML/JSON or the HTML itself)."
+#   - name: offset
+#     arg-type: integer
+#     description: 1-based first line (default 1).
+#   - name: limit
+#     arg-type: integer
+#     description: max lines (default 500, cap 2000).
+#   - name: save_to
+#     arg-type: string
+#     description: "for a large result, a path, or a folder ending / (e.g. $(tmp)/): the whole result is saved there, and you get a note with the path, size and first lines (offset and limit are refused beside it)."
+# timeout: 120
+# ---

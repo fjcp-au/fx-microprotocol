@@ -1,0 +1,14 @@
+# ---
+# description: "link an agent to a file, or repair its broken link to a file, under FXMacroscope. the human is asked y/N."
+# when: an agent's file link is to be made or repaired
+# asks-harness: line
+# approve: true
+# args:
+#   - name: agent
+#     arg-type: string
+#     required: true
+#     description: "the agent: CODE/NAME, or NAME in this microspace"
+#   - name: file
+#     arg-type: string
+#     description: "the file, relative to the agent's microspace root; omit to repair its link"
+# ---

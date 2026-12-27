@@ -1,0 +1,20 @@
+[package]
+name        = "microprotocol-testkit"
+description = "test-only fixtures for fx-microharness: temp microspaces, a scripted fake model server, a pseudo-terminal driver"
+version.workspace      = true
+edition.workspace      = true
+rust-version.workspace = true
+license.workspace      = true
+publish     = false
+
+[[bin]]
+name = "mcp-fixture-server"
+path = "src/bin/mcp_fixture_server.rs"
+
+[dependencies]
+libc                  = { workspace = true }
+microprotocol-sandbox = { workspace = true }
+microprotocol-util    = { workspace = true }
+regex                 = { workspace = true }
+serde_json            = { workspace = true }
+tempfile              = { workspace = true }

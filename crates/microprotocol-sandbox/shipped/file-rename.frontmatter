@@ -1,0 +1,14 @@
+# ---
+# description: rename or move a file in the microspace (its folder must exist); in a file session its conversation and view follow. refused onto an existing file, outside the microspace, or where the sandbox rules forbid either write.
+# when: you need to rename or move a file in the microspace
+# args:
+#   - name: path
+#     arg-type: string
+#     required: true
+#     description: the file to move (absolute, relative, or rooted, e.g. `$/`, `~/`, `$(macrospace)/`, `$(tmp)/`).
+#   - name: to
+#     arg-type: string
+#     required: true
+#     description: its new path, same forms.
+# timeout: 30
+# ---

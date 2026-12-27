@@ -1,0 +1,10 @@
+# ---
+# description: "wake a sleeping agent, under FXMacroscope."
+# when: a sleeping agent should wake
+# asks-harness: line
+# args:
+#   - name: agent
+#     arg-type: string
+#     required: true
+#     description: "the agent: CODE/NAME, or NAME in this microspace"
+# ---

@@ -1,0 +1,10 @@
+# ---
+# description: ask the human one question that yes, no or cancel answers. the answer comes back as yes, no or cancel, with any text the human added after a colon. never for a security decision.
+# when: a question for the human that yes, no or cancel answers
+# asks-harness: yes-no
+# args:
+#   - name: question
+#     arg-type: string
+#     required: true
+#     description: the question, in plain words, that yes, no or cancel answers.
+# ---

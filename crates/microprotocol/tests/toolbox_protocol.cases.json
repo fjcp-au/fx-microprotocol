@@ -1,0 +1,2196 @@
+{
+ "json_errors": [
+  [
+   "",
+   "Expecting value: line 1 column 1 (char 0)"
+  ],
+  [
+   " ",
+   "Expecting value: line 1 column 2 (char 1)"
+  ],
+  [
+   "nul",
+   "Expecting value: line 1 column 1 (char 0)"
+  ],
+  [
+   "tru",
+   "Expecting value: line 1 column 1 (char 0)"
+  ],
+  [
+   "fals",
+   "Expecting value: line 1 column 1 (char 0)"
+  ],
+  [
+   "NaN",
+   null
+  ],
+  [
+   "Infinity",
+   null
+  ],
+  [
+   "-Infinity",
+   null
+  ],
+  [
+   "-",
+   "Expecting value: line 1 column 1 (char 0)"
+  ],
+  [
+   "-x",
+   "Expecting value: line 1 column 1 (char 0)"
+  ],
+  [
+   "01",
+   "Extra data: line 1 column 2 (char 1)"
+  ],
+  [
+   "1.",
+   "Extra data: line 1 column 2 (char 1)"
+  ],
+  [
+   "1.5e",
+   "Extra data: line 1 column 4 (char 3)"
+  ],
+  [
+   "1e+",
+   "Extra data: line 1 column 2 (char 1)"
+  ],
+  [
+   "1.5e3x",
+   "Extra data: line 1 column 6 (char 5)"
+  ],
+  [
+   "[NaN, Infinity, -Infinity]",
+   null
+  ],
+  [
+   "[-0.5e-3, 10, 1E5]",
+   null
+  ],
+  [
+   "\"\\u12\"",
+   "Invalid \\uXXXX escape: line 1 column 3 (char 2)"
+  ],
+  [
+   "\"\\u12G4\"",
+   "Invalid \\uXXXX escape: line 1 column 3 (char 2)"
+  ],
+  [
+   "\"\\uABCD\\n\\/\\b\\f\\r\\t\"",
+   null
+  ],
+  [
+   "\"a\\",
+   "Unterminated string starting at: line 1 column 1 (char 0)"
+  ],
+  [
+   "\"a\u0001b\"",
+   "Invalid control character at: line 1 column 3 (char 2)"
+  ],
+  [
+   "\"a\nb\"",
+   "Invalid control character at: line 1 column 3 (char 2)"
+  ],
+  [
+   "{",
+   "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+  ],
+  [
+   "{\"a\"",
+   "Expecting ':' delimiter: line 1 column 5 (char 4)"
+  ],
+  [
+   "{\"a\":",
+   "Expecting value: line 1 column 6 (char 5)"
+  ],
+  [
+   "{\"a\": 1 \"b\"",
+   "Expecting ',' delimiter: line 1 column 9 (char 8)"
+  ],
+  [
+   "{\"a\": 1, ",
+   "Expecting property name enclosed in double quotes: line 1 column 10 (char 9)"
+  ],
+  [
+   "{\"a\": 1, b}",
+   "Expecting property name enclosed in double quotes: line 1 column 10 (char 9)"
+  ],
+  [
+   "{\"a\": 1, }",
+   "Illegal trailing comma before end of object: line 1 column 8 (char 7)"
+  ],
+  [
+   "[",
+   "Expecting value: line 1 column 2 (char 1)"
+  ],
+  [
+   "[1",
+   "Expecting ',' delimiter: line 1 column 3 (char 2)"
+  ],
+  [
+   "[1 2]",
+   "Expecting ',' delimiter: line 1 column 4 (char 3)"
+  ],
+  [
+   "[1, ]",
+   "Illegal trailing comma before end of array: line 1 column 3 (char 2)"
+  ],
+  [
+   "[1,",
+   "Expecting value: line 1 column 4 (char 3)"
+  ],
+  [
+   "{} {}",
+   "Extra data: line 1 column 4 (char 3)"
+  ],
+  [
+   "  [1]  x",
+   "Extra data: line 1 column 8 (char 7)"
+  ],
+  [
+   "{\"a\": [1, {\"b\": tru}]}",
+   "Expecting value: line 1 column 17 (char 16)"
+  ],
+  [
+   "\n\n  {\"k\": }",
+   "Expecting value: line 3 column 9 (char 10)"
+  ],
+  [
+   "é",
+   "Expecting value: line 1 column 1 (char 0)"
+  ],
+  [
+   "\"é\" x",
+   "Extra data: line 1 column 5 (char 4)"
+  ],
+  [
+   "[\"\\x\"]",
+   "Invalid \\escape: line 1 column 3 (char 2)"
+  ],
+  [
+   "{\"a\" : 1,\n \"b\" : 2,\n }",
+   "Illegal trailing comma before end of object: line 2 column 9 (char 18)"
+  ]
+ ],
+ "repr_str": [
+  [
+   "plain",
+   "'plain'"
+  ],
+  [
+   "it's",
+   "\"it's\""
+  ],
+  [
+   "say \"hi\"",
+   "'say \"hi\"'"
+  ],
+  [
+   "both ' and \"",
+   "'both \\' and \"'"
+  ],
+  [
+   "tab\tcr\rnl\n",
+   "'tab\\tcr\\rnl\\n'"
+  ],
+  [
+   "nul\u0000bell\u0007del",
+   "'nul\\x00bell\\x07del\\x7f'"
+  ],
+  [
+   "c1nbsp shy­",
+   "'c1\\x85nbsp\\xa0shy\\xad'"
+  ],
+  [
+   "zw​ls bom﻿",
+   "'zw\\u200bls\\u2028bom\\ufeff'"
+  ],
+  [
+   "tag󠁁",
+   "'tag\\U000e0041'"
+  ],
+  [
+   "emoji 😀 é ✨",
+   "'emoji 😀 é ✨'"
+  ],
+  [
+   "back\\slash",
+   "'back\\\\slash'"
+  ],
+  [
+   "ideo　space",
+   "'ideo\\u3000space'"
+  ],
+  [
+   "nbsp-ok¡",
+   "'nbsp-ok¡'"
+  ]
+ ],
+ "repr": [
+  [
+   null,
+   "None"
+  ],
+  [
+   true,
+   "True"
+  ],
+  [
+   false,
+   "False"
+  ],
+  [
+   0,
+   "0"
+  ],
+  [
+   -7,
+   "-7"
+  ],
+  [
+   1.5,
+   "1.5"
+  ],
+  [
+   0.1,
+   "0.1"
+  ],
+  [
+   1e+16,
+   "1e+16"
+  ],
+  [
+   1.5e-05,
+   "1.5e-05"
+  ],
+  [
+   -0.0,
+   "-0.0"
+  ],
+  [
+   123456789.0,
+   "123456789.0"
+  ],
+  [
+   0.0001,
+   "0.0001"
+  ],
+  [
+   1e+22,
+   "1e+22"
+  ],
+  [
+   [],
+   "[]"
+  ],
+  [
+   {},
+   "{}"
+  ],
+  [
+   [
+    1,
+    "a",
+    null
+   ],
+   "[1, 'a', None]"
+  ],
+  [
+   {
+    "k": [
+     true,
+     {
+      "n": 2.0
+     }
+    ]
+   },
+   "{'k': [True, {'n': 2.0}]}"
+  ],
+  [
+   "\b\f\u0001\u001f é😀\"\\",
+   "'\\x08\\x0c\\x01\\x1f é😀\"\\\\'"
+  ]
+ ],
+ "dumps": [
+  [
+   null,
+   "null"
+  ],
+  [
+   true,
+   "true"
+  ],
+  [
+   false,
+   "false"
+  ],
+  [
+   0,
+   "0"
+  ],
+  [
+   -7,
+   "-7"
+  ],
+  [
+   1.5,
+   "1.5"
+  ],
+  [
+   0.1,
+   "0.1"
+  ],
+  [
+   1e+16,
+   "1e+16"
+  ],
+  [
+   1.5e-05,
+   "1.5e-05"
+  ],
+  [
+   -0.0,
+   "-0.0"
+  ],
+  [
+   123456789.0,
+   "123456789.0"
+  ],
+  [
+   0.0001,
+   "0.0001"
+  ],
+  [
+   1e+22,
+   "1e+22"
+  ],
+  [
+   [],
+   "[]"
+  ],
+  [
+   {},
+   "{}"
+  ],
+  [
+   [
+    1,
+    "a",
+    null
+   ],
+   "[1, \"a\", null]"
+  ],
+  [
+   {
+    "k": [
+     true,
+     {
+      "n": 2.0
+     }
+    ]
+   },
+   "{\"k\": [true, {\"n\": 2.0}]}"
+  ],
+  [
+   "\b\f\u0001\u001f é😀\"\\",
+   "\"\\b\\f\\u0001\\u001f \\u00e9\\ud83d\\ude00\\\"\\\\\""
+  ]
+ ],
+ "dumps_indent": [
+  [
+   null,
+   "null"
+  ],
+  [
+   true,
+   "true"
+  ],
+  [
+   false,
+   "false"
+  ],
+  [
+   0,
+   "0"
+  ],
+  [
+   -7,
+   "-7"
+  ],
+  [
+   1.5,
+   "1.5"
+  ],
+  [
+   0.1,
+   "0.1"
+  ],
+  [
+   1e+16,
+   "1e+16"
+  ],
+  [
+   1.5e-05,
+   "1.5e-05"
+  ],
+  [
+   -0.0,
+   "-0.0"
+  ],
+  [
+   123456789.0,
+   "123456789.0"
+  ],
+  [
+   0.0001,
+   "0.0001"
+  ],
+  [
+   1e+22,
+   "1e+22"
+  ],
+  [
+   [],
+   "[]"
+  ],
+  [
+   {},
+   "{}"
+  ],
+  [
+   [
+    1,
+    "a",
+    null
+   ],
+   "[\n  1,\n  \"a\",\n  null\n]"
+  ],
+  [
+   {
+    "k": [
+     true,
+     {
+      "n": 2.0
+     }
+    ]
+   },
+   "{\n  \"k\": [\n    true,\n    {\n      \"n\": 2.0\n    }\n  ]\n}"
+  ],
+  [
+   "\b\f\u0001\u001f é😀\"\\",
+   "\"\\b\\f\\u0001\\u001f \\u00e9\\ud83d\\ude00\\\"\\\\\""
+  ]
+ ],
+ "dumps_indent_unicode": [
+  [
+   null,
+   "null"
+  ],
+  [
+   true,
+   "true"
+  ],
+  [
+   false,
+   "false"
+  ],
+  [
+   0,
+   "0"
+  ],
+  [
+   -7,
+   "-7"
+  ],
+  [
+   1.5,
+   "1.5"
+  ],
+  [
+   0.1,
+   "0.1"
+  ],
+  [
+   1e+16,
+   "1e+16"
+  ],
+  [
+   1.5e-05,
+   "1.5e-05"
+  ],
+  [
+   -0.0,
+   "-0.0"
+  ],
+  [
+   123456789.0,
+   "123456789.0"
+  ],
+  [
+   0.0001,
+   "0.0001"
+  ],
+  [
+   1e+22,
+   "1e+22"
+  ],
+  [
+   [],
+   "[]"
+  ],
+  [
+   {},
+   "{}"
+  ],
+  [
+   [
+    1,
+    "a",
+    null
+   ],
+   "[\n  1,\n  \"a\",\n  null\n]"
+  ],
+  [
+   {
+    "k": [
+     true,
+     {
+      "n": 2.0
+     }
+    ]
+   },
+   "{\n  \"k\": [\n    true,\n    {\n      \"n\": 2.0\n    }\n  ]\n}"
+  ],
+  [
+   "\b\f\u0001\u001f é😀\"\\",
+   "\"\\b\\f\\u0001\\u001f é😀\\\"\\\\\""
+  ]
+ ],
+ "dumps_sorted": [
+  [
+   {
+    "b": 1,
+    "a": {
+     "d": 2,
+     "c": [
+      3
+     ]
+    }
+   },
+   "{\"a\": {\"c\": [3], \"d\": 2}, \"b\": 1}"
+  ]
+ ],
+ "float_special": [
+  [
+   "nan",
+   "nan",
+   "NaN"
+  ],
+  [
+   "inf",
+   "inf",
+   "Infinity"
+  ],
+  [
+   "-inf",
+   "-inf",
+   "-Infinity"
+  ]
+ ],
+ "type_name": [
+  [
+   null,
+   "NoneType"
+  ],
+  [
+   true,
+   "bool"
+  ],
+  [
+   false,
+   "bool"
+  ],
+  [
+   0,
+   "int"
+  ],
+  [
+   -7,
+   "int"
+  ],
+  [
+   1.5,
+   "float"
+  ],
+  [
+   0.1,
+   "float"
+  ],
+  [
+   1e+16,
+   "float"
+  ],
+  [
+   1.5e-05,
+   "float"
+  ],
+  [
+   -0.0,
+   "float"
+  ],
+  [
+   123456789.0,
+   "float"
+  ],
+  [
+   0.0001,
+   "float"
+  ],
+  [
+   1e+22,
+   "float"
+  ],
+  [
+   [],
+   "list"
+  ],
+  [
+   {},
+   "dict"
+  ],
+  [
+   [
+    1,
+    "a",
+    null
+   ],
+   "list"
+  ],
+  [
+   {
+    "k": [
+     true,
+     {
+      "n": 2.0
+     }
+    ]
+   },
+   "dict"
+  ],
+  [
+   "\b\f\u0001\u001f é😀\"\\",
+   "str"
+  ]
+ ],
+ "truthy": [
+  [
+   null,
+   false
+  ],
+  [
+   true,
+   true
+  ],
+  [
+   false,
+   false
+  ],
+  [
+   0,
+   false
+  ],
+  [
+   -7,
+   true
+  ],
+  [
+   1.5,
+   true
+  ],
+  [
+   0.1,
+   true
+  ],
+  [
+   1e+16,
+   true
+  ],
+  [
+   1.5e-05,
+   true
+  ],
+  [
+   -0.0,
+   false
+  ],
+  [
+   123456789.0,
+   true
+  ],
+  [
+   0.0001,
+   true
+  ],
+  [
+   1e+22,
+   true
+  ],
+  [
+   [],
+   false
+  ],
+  [
+   {},
+   false
+  ],
+  [
+   [
+    1,
+    "a",
+    null
+   ],
+   true
+  ],
+  [
+   {
+    "k": [
+     true,
+     {
+      "n": 2.0
+     }
+    ]
+   },
+   true
+  ],
+  [
+   "\b\f\u0001\u001f é😀\"\\",
+   true
+  ]
+ ],
+ "rules": [
+  [
+   "global",
+   {
+    "rules": "not a list"
+   },
+   null,
+   "error: invalid sandbox rule #0 in /xdg/fx-agents/microspace.toml:\n  {'rules': 'not a list'}\n[toolbox] rules must be a list of { action = ..., op = ... } tables"
+  ],
+  [
+   "global",
+   [
+    5
+   ],
+   null,
+   "error: invalid sandbox rule #1 in /xdg/fx-agents/microspace.toml:\n  5\neach rule must be an inline table: { action = \"allow\", op = \"files-read\", path = \"...\" }"
+  ],
+  [
+   "microspace",
+   [
+    {
+     "action": "maybe",
+     "op": "files-read",
+     "path": "/x"
+    }
+   ],
+   null,
+   "error: invalid sandbox rule #1 in the microspace's .microspace/config.toml:\n  {'action': 'maybe', 'op': 'files-read', 'path': '/x'}\naction must be 'allow' or 'deny' (got 'maybe')"
+  ],
+  [
+   "microspace",
+   [
+    {
+     "op": "files-read",
+     "path": "/x"
+    }
+   ],
+   null,
+   "error: invalid sandbox rule #1 in the microspace's .microspace/config.toml:\n  {'op': 'files-read', 'path': '/x'}\naction must be 'allow' or 'deny' (got None)"
+  ],
+  [
+   "local",
+   [
+    {
+     "action": "allow",
+     "op": "files-exec",
+     "path": "/x"
+    }
+   ],
+   null,
+   "error: invalid sandbox rule #1 in the microspace's .microspace/config.local.toml:\n  {'action': 'allow', 'op': 'files-exec', 'path': '/x'}\nunknown op 'files-exec' --- expected: files-read, files-write, files-*, network, pty, unix-sockets, *"
+  ],
+  [
+   "local",
+   [
+    {
+     "action": "allow"
+    }
+   ],
+   null,
+   "error: invalid sandbox rule #1 in the microspace's .microspace/config.local.toml:\n  {'action': 'allow'}\nunknown op None --- expected: files-read, files-write, files-*, network, pty, unix-sockets, *"
+  ],
+  [
+   "global",
+   [
+    {
+     "action": "allow",
+     "op": "network",
+     "path": "/x",
+     "host": "a.com",
+     "port": 80
+    }
+   ],
+   null,
+   "error: invalid sandbox rule #1 in /xdg/fx-agents/microspace.toml:\n  {'action': 'allow', 'op': 'network', 'path': '/x', 'host': 'a.com', 'port': 80}\nnetwork rules take no path --- they match by host and port"
+  ],
+  [
+   "global",
+   [
+    {
+     "action": "allow",
+     "op": "network",
+     "port": 80
+    }
+   ],
+   null,
+   "error: invalid sandbox rule #1 in /xdg/fx-agents/microspace.toml:\n  {'action': 'allow', 'op': 'network', 'port': 80}\nnetwork rules require host (\"example.com\", \"*.example.com\" or \"*\")"
+  ],
+  [
+   "global",
+   [
+    {
+     "action": "allow",
+     "op": "network",
+     "host": "a.com"
+    }
+   ],
+   null,
+   "error: invalid sandbox rule #1 in /xdg/fx-agents/microspace.toml:\n  {'action': 'allow', 'op': 'network', 'host': 'a.com'}\nnetwork rules require port (1..65535, 'http', 'https' or '*')"
+  ],
+  [
+   "global",
+   [
+    {
+     "action": "allow",
+     "op": "network",
+     "host": "Bad_Host",
+     "port": 80
+    }
+   ],
+   null,
+   "error: invalid sandbox rule #1 in /xdg/fx-agents/microspace.toml:\n  {'action': 'allow', 'op': 'network', 'host': 'Bad_Host', 'port': 80}\nhost must be 'example.com', a '*.example.com' wildcard, or '*' (got 'bad_host')"
+  ],
+  [
+   "global",
+   [
+    {
+     "action": "allow",
+     "op": "network",
+     "host": 5,
+     "port": 80
+    }
+   ],
+   null,
+   "error: invalid sandbox rule #1 in /xdg/fx-agents/microspace.toml:\n  {'action': 'allow', 'op': 'network', 'host': 5, 'port': 80}\nhost must be 'example.com', a '*.example.com' wildcard, or '*' (got 5)"
+  ],
+  [
+   "global",
+   [
+    {
+     "action": "allow",
+     "op": "network",
+     "host": "*.a.com",
+     "port": true
+    }
+   ],
+   null,
+   "error: invalid sandbox rule #1 in /xdg/fx-agents/microspace.toml:\n  {'action': 'allow', 'op': 'network', 'host': '*.a.com', 'port': True}\nport must be 1..65535, 'http' (=80), 'https' (=443) or '*' (got True)"
+  ],
+  [
+   "global",
+   [
+    {
+     "action": "allow",
+     "op": "network",
+     "host": "a.com",
+     "port": 70000
+    }
+   ],
+   null,
+   "error: invalid sandbox rule #1 in /xdg/fx-agents/microspace.toml:\n  {'action': 'allow', 'op': 'network', 'host': 'a.com', 'port': 70000}\nport must be 1..65535, 'http' (=80), 'https' (=443) or '*' (got 70000)"
+  ],
+  [
+   "global",
+   [
+    {
+     "action": "allow",
+     "op": "network",
+     "host": "a.com",
+     "port": "ftp"
+    }
+   ],
+   null,
+   "error: invalid sandbox rule #1 in /xdg/fx-agents/microspace.toml:\n  {'action': 'allow', 'op': 'network', 'host': 'a.com', 'port': 'ftp'}\nport must be 1..65535, 'http' (=80), 'https' (=443) or '*' (got 'ftp')"
+  ],
+  [
+   "global",
+   [
+    {
+     "action": "allow",
+     "op": "network",
+     "host": "a.com",
+     "port": 8.5
+    }
+   ],
+   null,
+   "error: invalid sandbox rule #1 in /xdg/fx-agents/microspace.toml:\n  {'action': 'allow', 'op': 'network', 'host': 'a.com', 'port': 8.5}\nport must be 1..65535, 'http' (=80), 'https' (=443) or '*' (got 8.5)"
+  ],
+  [
+   "global",
+   [
+    {
+     "action": "deny",
+     "op": "*",
+     "path": "/x"
+    }
+   ],
+   null,
+   "error: invalid sandbox rule #1 in /xdg/fx-agents/microspace.toml:\n  {'action': 'deny', 'op': '*', 'path': '/x'}\nop '*' matches every operation --- it takes no path, host, port or policy"
+  ],
+  [
+   "global",
+   [
+    {
+     "action": "deny",
+     "op": "*",
+     "symlink": "ok"
+    }
+   ],
+   null,
+   "error: invalid sandbox rule #1 in /xdg/fx-agents/microspace.toml:\n  {'action': 'deny', 'op': '*', 'symlink': 'ok'}\nop '*' matches every operation --- it takes no path, host, port or policy"
+  ],
+  [
+   "global",
+   [
+    {
+     "action": "allow",
+     "op": "files-read",
+     "host": "a.com",
+     "path": "/x"
+    }
+   ],
+   null,
+   "error: invalid sandbox rule #1 in /xdg/fx-agents/microspace.toml:\n  {'action': 'allow', 'op': 'files-read', 'host': 'a.com', 'path': '/x'}\nfiles-read rules take path, not host or port"
+  ],
+  [
+   "global",
+   [
+    {
+     "action": "allow",
+     "op": "files-read",
+     "path": "/x",
+     "symlink": "maybe"
+    }
+   ],
+   null,
+   "error: invalid sandbox rule #1 in /xdg/fx-agents/microspace.toml:\n  {'action': 'allow', 'op': 'files-read', 'path': '/x', 'symlink': 'maybe'}\nsymlink must be ok | warn | critical (got 'maybe')"
+  ],
+  [
+   "global",
+   [
+    {
+     "action": "allow",
+     "op": "files-read",
+     "path": "/x",
+     "missing": 5
+    }
+   ],
+   null,
+   "error: invalid sandbox rule #1 in /xdg/fx-agents/microspace.toml:\n  {'action': 'allow', 'op': 'files-read', 'path': '/x', 'missing': 5}\nmissing must be ok | warn | critical (got 5)"
+  ],
+  [
+   "global",
+   [
+    {
+     "action": "allow",
+     "op": "files-write"
+    }
+   ],
+   null,
+   "error: invalid sandbox rule #1 in /xdg/fx-agents/microspace.toml:\n  {'action': 'allow', 'op': 'files-write'}\nfiles-write rules require path"
+  ],
+  [
+   "global",
+   [
+    {
+     "action": "allow",
+     "op": "files-write",
+     "path": 7
+    }
+   ],
+   null,
+   "error: invalid sandbox rule #1 in /xdg/fx-agents/microspace.toml:\n  {'action': 'allow', 'op': 'files-write', 'path': 7}\nfiles-write rules require path"
+  ],
+  [
+   "global",
+   [
+    {
+     "action": "allow",
+     "op": "files-*",
+     "path": "a${X}b"
+    }
+   ],
+   null,
+   "error: invalid sandbox rule #1 in /xdg/fx-agents/microspace.toml:\n  {'action': 'allow', 'op': 'files-*', 'path': 'a${X}b'}\nunexpected '${X}b' in 'a${X}b' --- a path segment is all-literal or all ${NAME} refs, joined by '/'"
+  ],
+  [
+   "global",
+   [
+    {
+     "action": "allow",
+     "op": "files-*",
+     "path": "/a/${NOPE}"
+    }
+   ],
+   null,
+   "error: invalid sandbox rule #1 in /xdg/fx-agents/microspace.toml:\n  {'action': 'allow', 'op': 'files-*', 'path': '/a/${NOPE}'}\n${NOPE} is not defined --- it must be a [toolbox.env] name or a variable of the outside environment (names are conventionally [A-Za-z_][A-Za-z0-9_]*)"
+  ],
+  [
+   "global",
+   [
+    {
+     "action": "allow",
+     "op": "files-*",
+     "path": "/a\nb\\c\"d\u0007\u0000\r"
+    }
+   ],
+   null,
+   "error: invalid sandbox rule #1 in /xdg/fx-agents/microspace.toml:\n  {'action': 'allow', 'op': 'files-*', 'path': '/a\\nb\\\\c\"d\\x07\\x00\\r'}\npath must not contain seatbelt metacharacters '\\x00' '\\x07' '\\n' '\\r' '\"' '\\\\' (got '/a\\nb\\\\c\"d\\x07\\x00\\r')"
+  ],
+  [
+   "global",
+   [
+    {
+     "action": "allow",
+     "op": "files-*",
+     "path": "/ok/",
+     "symlink": "critical",
+     "missing": "ok"
+    },
+    {
+     "action": "deny",
+     "op": "network",
+     "host": "*",
+     "port": "*"
+    },
+    {
+     "action": "allow",
+     "op": "network",
+     "host": "Example.COM",
+     "port": "http"
+    },
+    {
+     "action": "allow",
+     "op": "files-read",
+     "path": "$(microspace-config)/rules/",
+     "symlink": null
+    }
+   ],
+   [
+    {
+     "action": "allow",
+     "op": "files-*",
+     "path": "/ok/",
+     "host": null,
+     "port": null,
+     "symlink": "critical",
+     "missing": "ok",
+     "source": "global"
+    },
+    {
+     "action": "deny",
+     "op": "network",
+     "path": null,
+     "host": "*",
+     "port": null,
+     "symlink": "warn",
+     "missing": "warn",
+     "source": "global"
+    },
+    {
+     "action": "allow",
+     "op": "network",
+     "path": null,
+     "host": "example.com",
+     "port": 80,
+     "symlink": "warn",
+     "missing": "warn",
+     "source": "global"
+    },
+    {
+     "action": "allow",
+     "op": "files-read",
+     "path": "/ms/.microspace/rules/",
+     "host": null,
+     "port": null,
+     "symlink": "warn",
+     "missing": "warn",
+     "source": "global"
+    }
+   ],
+   null
+  ],
+  [
+   "global",
+   null,
+   [],
+   null
+  ],
+  [
+   "global",
+   [
+    {
+     "action": "allow",
+     "op": "files-read",
+     "path": "${H}/x"
+    }
+   ],
+   [
+    {
+     "action": "allow",
+     "op": "files-read",
+     "path": "/home/h/x",
+     "host": null,
+     "port": null,
+     "symlink": "warn",
+     "missing": "warn",
+     "source": "global"
+    }
+   ],
+   null
+  ]
+ ],
+ "paths": [
+  [
+   "$/",
+   "/ms/",
+   null
+  ],
+  [
+   "$(microspace-config)/",
+   "/ms/.microspace/",
+   null
+  ],
+  [
+   "$(microspace-config)/rules/",
+   "/ms/.microspace/rules/",
+   null
+  ],
+  [
+   "$(tmp)/x",
+   "/ms/tmp/x",
+   null
+  ],
+  [
+   "$(user-config)",
+   "/home/f/.config/fx-agents",
+   null
+  ],
+  [
+   "$(microspce)/x",
+   null,
+   [
+    "UnknownRootError",
+    "unknown root $(microspce) (did you mean $(microspace)?) --- the roots are $(user), $(home), $(user-config), $(user-state), $(user-cache), $(macrospace), $(macrospace-config), $(microspace), $(microspace-config), $(microspace-tmp), $(microagent-config), $(tmp)"
+   ]
+  ],
+  [
+   "$(macrospace)/x",
+   null,
+   [
+    "NoRootValueError",
+    "$(macrospace) has no value here: the microspace is in no macrospace (no folder above it has .macrospace/)"
+   ]
+  ],
+  [
+   "/a/$(tmp)/x",
+   null,
+   [
+    "PlaceholderSyntaxError",
+    "a root comes first in a path: '/a/$(tmp)/x' --- $(name), $/ and ~/ only at the start"
+   ]
+  ],
+  [
+   "~/",
+   "/home/f/",
+   null
+  ],
+  [
+   "~/.ssh/",
+   "/home/f/.ssh/",
+   null
+  ],
+  [
+   "/",
+   "/",
+   null
+  ],
+  [
+   "//a///b//",
+   "//a///b//",
+   null
+  ],
+  [
+   "rel/${X}",
+   "rel/x1",
+   null
+  ],
+  [
+   "${X}${Y}/z",
+   "x1y$2/z",
+   null
+  ],
+  [
+   "$/tmp",
+   "/ms/tmp",
+   null
+  ],
+  [
+   "$",
+   null,
+   [
+    "PlaceholderSyntaxError",
+    "'$' does not start a valid path --- expected $(name), $/, ~/, /, a literal segment or ${NAME}"
+   ]
+  ],
+  [
+   "",
+   null,
+   [
+    "PlaceholderSyntaxError",
+    "'' does not start a valid path --- expected $(name), $/, ~/, /, a literal segment or ${NAME}"
+   ]
+  ],
+  [
+   "~",
+   "~",
+   null
+  ],
+  [
+   "~user/x",
+   "~user/x",
+   null
+  ],
+  [
+   "a${X}b",
+   null,
+   [
+    "PlaceholderSyntaxError",
+    "unexpected '${X}b' in 'a${X}b' --- a path segment is all-literal or all ${NAME} refs, joined by '/'"
+   ]
+  ],
+  [
+   "/a/${X",
+   null,
+   [
+    "PlaceholderSyntaxError",
+    "unterminated '${' in '/a/${X' --- expected ${NAME}}"
+   ]
+  ],
+  [
+   "/a/${}",
+   null,
+   [
+    "PlaceholderSyntaxError",
+    "invalid env var name '' in '/a/${}' --- expected ${NAME} with NAME free of '$', braces and '/'"
+   ]
+  ],
+  [
+   "/a/${A/B}",
+   null,
+   [
+    "PlaceholderSyntaxError",
+    "invalid env var name 'A/B' in '/a/${A/B}' --- expected ${NAME} with NAME free of '$', braces and '/'"
+   ]
+  ],
+  [
+   "/a/$b",
+   null,
+   [
+    "PlaceholderSyntaxError",
+    "unexpected '$b' in '/a/$b' --- a path segment is all-literal or all ${NAME} refs, joined by '/'"
+   ]
+  ],
+  [
+   "/a/{b}",
+   null,
+   [
+    "PlaceholderSyntaxError",
+    "unexpected '{b}' in '/a/{b}' --- a path segment is all-literal or all ${NAME} refs, joined by '/'"
+   ]
+  ],
+  [
+   "/a/b}",
+   null,
+   [
+    "PlaceholderSyntaxError",
+    "unexpected '}' in '/a/b}' --- a path segment is all-literal or all ${NAME} refs, joined by '/'"
+   ]
+  ],
+  [
+   "${NOPE}",
+   null,
+   [
+    "UndefinedEnvVarError",
+    "${NOPE} is not defined --- it must be a [toolbox.env] name or a variable of the outside environment (names are conventionally [A-Za-z_][A-Za-z0-9_]*)"
+   ]
+  ],
+  [
+   "${E}/x",
+   "/x",
+   null
+  ],
+  [
+   "$/${X}",
+   "/ms/x1",
+   null
+  ],
+  [
+   "/${X}${Y}",
+   "/x1y$2",
+   null
+  ],
+  [
+   "a//b/",
+   "a//b/",
+   null
+  ],
+  [
+   "$(microspace-config)/x${X}",
+   null,
+   [
+    "PlaceholderSyntaxError",
+    "unexpected '${X}' in '$(microspace-config)/x${X}' --- a path segment is all-literal or all ${NAME} refs, joined by '/'"
+   ]
+  ]
+ ],
+ "texts": [
+  [
+   "",
+   "",
+   null
+  ],
+  [
+   "plain",
+   "plain",
+   null
+  ],
+  [
+   "-o x=${X}",
+   "-o x=x1",
+   null
+  ],
+  [
+   "${X}${Y}",
+   "x1y$2",
+   null
+  ],
+  [
+   "$X",
+   null,
+   [
+    "PlaceholderSyntaxError",
+    "stray '$' in '$X' --- text values substitute ${NAME} and $(name) only"
+   ]
+  ],
+  [
+   "a$b",
+   null,
+   [
+    "PlaceholderSyntaxError",
+    "stray '$' in 'a$b' --- text values substitute ${NAME} and $(name) only"
+   ]
+  ],
+  [
+   "{",
+   null,
+   [
+    "PlaceholderSyntaxError",
+    "stray '{' in '{' --- text values substitute ${NAME} and $(name) only"
+   ]
+  ],
+  [
+   "}",
+   null,
+   [
+    "PlaceholderSyntaxError",
+    "stray '}' in '}' --- text values substitute ${NAME} and $(name) only"
+   ]
+  ],
+  [
+   "${X",
+   null,
+   [
+    "PlaceholderSyntaxError",
+    "unterminated '${' in '${X' --- expected ${NAME}}"
+   ]
+  ],
+  [
+   "${}",
+   null,
+   [
+    "PlaceholderSyntaxError",
+    "invalid env var name '' in '${}' --- expected ${NAME} with NAME free of '$', braces and '/'"
+   ]
+  ],
+  [
+   "${A/B}",
+   null,
+   [
+    "PlaceholderSyntaxError",
+    "invalid env var name 'A/B' in '${A/B}' --- expected ${NAME} with NAME free of '$', braces and '/'"
+   ]
+  ],
+  [
+   "${NOPE}",
+   null,
+   [
+    "UndefinedEnvVarError",
+    "${NOPE} is not defined --- it must be a [toolbox.env] name or a variable of the outside environment (names are conventionally [A-Za-z_][A-Za-z0-9_]*)"
+   ]
+  ],
+  [
+   "${E}end",
+   "end",
+   null
+  ],
+  [
+   "-o t=$(tmp),u=${X}",
+   "-o t=/ms/tmp,u=x1",
+   null
+  ]
+ ],
+ "timeouts": [
+  [
+   null,
+   600,
+   null
+  ],
+  [
+   12,
+   12,
+   null
+  ],
+  [
+   "12",
+   12,
+   null
+  ],
+  [
+   "0",
+   null,
+   "curated script /s/x.py has an invalid `timeout:` '0' --- expected a positive integer of seconds (or remove the key for the 600 default)"
+  ],
+  [
+   0,
+   null,
+   "curated script /s/x.py has an invalid `timeout:` 0 --- expected a positive integer of seconds (or remove the key for the 600 default)"
+  ],
+  [
+   -5,
+   null,
+   "curated script /s/x.py has an invalid `timeout:` -5 --- expected a positive integer of seconds (or remove the key for the 600 default)"
+  ],
+  [
+   1.5,
+   null,
+   "curated script /s/x.py has an invalid `timeout:` 1.5 --- expected a positive integer of seconds (or remove the key for the 600 default)"
+  ],
+  [
+   true,
+   null,
+   "curated script /s/x.py has an invalid `timeout:` True --- expected a positive integer of seconds (or remove the key for the 600 default)"
+  ],
+  [
+   "ten",
+   null,
+   "curated script /s/x.py has an invalid `timeout:` 'ten' --- expected a positive integer of seconds (or remove the key for the 600 default)"
+  ],
+  [
+   "",
+   null,
+   "curated script /s/x.py has an invalid `timeout:` '' --- expected a positive integer of seconds (or remove the key for the 600 default)"
+  ],
+  [
+   [
+    1
+   ],
+   null,
+   "curated script /s/x.py has an invalid `timeout:` [1] --- expected a positive integer of seconds (or remove the key for the 600 default)"
+  ]
+ ],
+ "front_matter": [
+  [
+   "#!/bin/sh\n# ---\n# description: d\n# n: 1.5\n# big: 3\n# flag: yes\n# o: Off\n# t: true\n# nul: ~\n# lst: [a, 2]\n# 5: five\n# ---\n",
+   {
+    "description": "d",
+    "n": 1.5,
+    "big": 3,
+    "flag": true,
+    "o": false,
+    "t": true,
+    "nul": null,
+    "lst": [
+     "a",
+     2
+    ],
+    "5": "five"
+   },
+   null
+  ],
+  [
+   "// ---\n// description: js\n// args: []\n// ---\n",
+   {
+    "description": "js",
+    "args": []
+   },
+   null
+  ],
+  [
+   "# ---\n# - a\n# - b\n# ---\n",
+   {},
+   null
+  ],
+  [
+   "# ---\n# just text\n# ---\n",
+   {},
+   null
+  ],
+  [
+   "\n# lead\n# ---\n# a: 1\n# ---\n",
+   {
+    "a": 1
+   },
+   null
+  ],
+  [
+   "code()\n# ---\n# a: 1\n# ---\n",
+   {},
+   null
+  ],
+  [
+   "# ---\n# a: 1\n",
+   {},
+   null
+  ],
+  [
+   "no markers at all\n",
+   {},
+   null
+  ],
+  [
+   "# ---\n# base: &b {k: v}\n# ref: *b\n# ---\n",
+   {
+    "base": {
+     "k": "v"
+    },
+    "ref": {
+     "k": "v"
+    }
+   },
+   null
+  ],
+  [
+   "# ---\n# args: []\n# description: d\n# args:\n#   - name: x\n# ---\n",
+   {
+    "args": [
+     {
+      "name": "x"
+     }
+    ],
+    "description": "d"
+   },
+   null
+  ],
+  [
+   "# ---\n# a: 1\n# b: {k: 1, k: 2}\n# a: 3\n# ---\n",
+   {
+    "a": 3,
+    "b": {
+     "k": 2
+    }
+   },
+   null
+  ],
+  [
+   "# ---\n# a: !!str 5\n# b: !!int 7\n# c: !!float 2.5\n# d: !!bool true\n# n: !!null ~\n# e: &x [1]\n# f: *x\n# ---\n",
+   {
+    "a": "5",
+    "b": 7,
+    "c": 2.5,
+    "d": true,
+    "n": null,
+    "e": [
+     1
+    ],
+    "f": [
+     1
+    ]
+   },
+   null
+  ],
+  [
+   "# ---\n# exp: 1e3\n# fl: 1.5e+3\n# dot: 2.\n# neg: -2\n# str: '1.5'\n# ---\n",
+   {
+    "exp": "1e3",
+    "fl": 1500.0,
+    "dot": 2.0,
+    "neg": -2,
+    "str": "1.5"
+   },
+   null
+  ]
+ ],
+ "arguments": [
+  [
+   {
+    "name": "n",
+    "items": 7
+   },
+   [
+    {
+     "name": "n",
+     "description": "",
+     "type": "string",
+     "required": false,
+     "items": "string"
+    }
+   ]
+  ],
+  [
+   {
+    "name": "n",
+    "arg-type": "array",
+    "items": {
+     "type": "object"
+    }
+   },
+   [
+    {
+     "name": "n",
+     "description": "",
+     "type": "array",
+     "required": false,
+     "items": {
+      "type": "object"
+     }
+    }
+   ]
+  ],
+  [
+   {
+    "name": "n",
+    "type": "array"
+   },
+   [
+    {
+     "name": "n",
+     "description": "",
+     "type": "string",
+     "required": false,
+     "items": "string"
+    }
+   ]
+  ],
+  [
+   {
+    "name": "n",
+    "arg-type": "integer",
+    "type": "boolean",
+    "required": 1,
+    "description": 5
+   },
+   [
+    {
+     "name": "n",
+     "description": "5",
+     "type": "integer",
+     "required": true,
+     "items": "string"
+    }
+   ]
+  ],
+  [
+   {
+    "name": "n",
+    "items": "integer",
+    "arg-type": "array"
+   },
+   [
+    {
+     "name": "n",
+     "description": "",
+     "type": "array",
+     "required": false,
+     "items": "integer"
+    }
+   ]
+  ],
+  [
+   {
+    "name": "n",
+    "items": "weird"
+   },
+   [
+    {
+     "name": "n",
+     "description": "",
+     "type": "string",
+     "required": false,
+     "items": "string"
+    }
+   ]
+  ],
+  [
+   {
+    "name": null
+   },
+   [
+    {
+     "name": "None",
+     "description": "",
+     "type": "string",
+     "required": false,
+     "items": "string"
+    }
+   ]
+  ],
+  [
+   {
+    "name": "9bad"
+   },
+   null
+  ],
+  [
+   {
+    "description": "no name"
+   },
+   null
+  ],
+  [
+   "not a dict",
+   null
+  ],
+  [
+   {
+    "name": "ok",
+    "arg-type": null
+   },
+   [
+    {
+     "name": "ok",
+     "description": "",
+     "type": "string",
+     "required": false,
+     "items": "string"
+    }
+   ]
+  ]
+ ],
+ "injected": [
+  [
+   [
+    {
+     "name": "api_key",
+     "source": "credentials/x"
+    },
+    {
+     "name": "bad name",
+     "source": "s"
+    },
+    {
+     "name": "n"
+    },
+    "x",
+    {
+     "name": 5,
+     "source": 6
+    }
+   ],
+   [
+    {
+     "name": "api_key",
+     "source": "credentials/x"
+    }
+   ]
+  ],
+  [
+   "not a list",
+   []
+  ],
+  [
+   null,
+   []
+  ]
+ ],
+ "meta_str": [
+  [
+   "s",
+   "v"
+  ],
+  [
+   "n",
+   "fb"
+  ],
+  [
+   "l",
+   "1, two, None, {'k': 1}"
+  ],
+  [
+   "b",
+   "fb"
+  ],
+  [
+   "missing",
+   "fb"
+  ]
+ ],
+ "flags": [
+  {
+   "msg": "ship it",
+   "flag": true,
+   "n": 3,
+   "f": 2.5,
+   "items": [
+    "a",
+    "b"
+   ],
+   "obj": {
+    "k": 1
+   },
+   "none": null,
+   "uni": "é"
+  },
+  [
+   "--msg",
+   "ship it",
+   "--flag",
+   "true",
+   "--n",
+   "3",
+   "--f",
+   "2.5",
+   "--items",
+   "[\"a\", \"b\"]",
+   "--obj",
+   "{\"k\": 1}",
+   "--none",
+   "null",
+   "--uni",
+   "é"
+  ]
+ ],
+ "wire": [
+  [
+   null,
+   null,
+   null
+  ],
+  [
+   {},
+   null,
+   null
+  ],
+  [
+   {
+    "a": 1
+   },
+   {
+    "a": 1
+   },
+   null
+  ],
+  [
+   "{\"a\": 1}",
+   {
+    "a": 1
+   },
+   null
+  ],
+  [
+   "{}",
+   null,
+   null
+  ],
+  [
+   "[1]",
+   null,
+   "`arguments` must be an object (a JSON object, not a string of prose)"
+  ],
+  [
+   "prose",
+   null,
+   "Expecting value: line 1 column 1 (char 0)"
+  ],
+  [
+   5,
+   null,
+   "`arguments` must be an object (a JSON object, not a string of prose)"
+  ],
+  [
+   [
+    1
+   ],
+   null,
+   "`arguments` must be an object (a JSON object, not a string of prose)"
+  ],
+  [
+   "",
+   null,
+   "Expecting value: line 1 column 1 (char 0)"
+  ],
+  [
+   "null",
+   null,
+   "`arguments` must be an object (a JSON object, not a string of prose)"
+  ]
+ ],
+ "int_arg": [
+  {
+   "s": "",
+   "z": 0,
+   "x": "12",
+   "f": 3.7,
+   "neg": -2.9,
+   "bad": "abc",
+   "t": true,
+   "fl": false,
+   "sp": " 7 ",
+   "us": "1_000",
+   "lst": [
+    1
+   ],
+   "dct": {
+    "a": 1
+   },
+   "empty_l": [],
+   "none": null,
+   "num": 5
+  },
+  [
+   [
+    "s",
+    9,
+    null
+   ],
+   [
+    "z",
+    9,
+    null
+   ],
+   [
+    "x",
+    12,
+    null
+   ],
+   [
+    "f",
+    3,
+    null
+   ],
+   [
+    "neg",
+    -2,
+    null
+   ],
+   [
+    "bad",
+    null,
+    "invalid literal for int() with base 10: 'abc'"
+   ],
+   [
+    "t",
+    1,
+    null
+   ],
+   [
+    "fl",
+    9,
+    null
+   ],
+   [
+    "sp",
+    7,
+    null
+   ],
+   [
+    "us",
+    1000,
+    null
+   ],
+   [
+    "lst",
+    null,
+    "int() argument must be a string, a bytes-like object or a real number, not 'list'"
+   ],
+   [
+    "dct",
+    null,
+    "int() argument must be a string, a bytes-like object or a real number, not 'dict'"
+   ],
+   [
+    "empty_l",
+    9,
+    null
+   ],
+   [
+    "none",
+    9,
+    null
+   ],
+   [
+    "num",
+    5,
+    null
+   ],
+   [
+    "missing",
+    9,
+    null
+   ]
+  ]
+ ],
+ "arg_str": [
+  [
+   "s",
+   ""
+  ],
+  [
+   "z",
+   "0"
+  ],
+  [
+   "x",
+   "12"
+  ],
+  [
+   "f",
+   "3.7"
+  ],
+  [
+   "neg",
+   "-2.9"
+  ],
+  [
+   "bad",
+   "abc"
+  ],
+  [
+   "t",
+   "True"
+  ],
+  [
+   "fl",
+   "False"
+  ],
+  [
+   "sp",
+   " 7 "
+  ],
+  [
+   "us",
+   "1_000"
+  ],
+  [
+   "lst",
+   "[1]"
+  ],
+  [
+   "dct",
+   "{'a': 1}"
+  ],
+  [
+   "empty_l",
+   "[]"
+  ],
+  [
+   "none",
+   ""
+  ],
+  [
+   "num",
+   "5"
+  ],
+  [
+   "missing",
+   ""
+  ]
+ ],
+ "flag": [
+  [
+   "s",
+   false
+  ],
+  [
+   "z",
+   false
+  ],
+  [
+   "x",
+   true
+  ],
+  [
+   "f",
+   true
+  ],
+  [
+   "neg",
+   true
+  ],
+  [
+   "bad",
+   true
+  ],
+  [
+   "t",
+   true
+  ],
+  [
+   "fl",
+   false
+  ],
+  [
+   "sp",
+   true
+  ],
+  [
+   "us",
+   true
+  ],
+  [
+   "lst",
+   true
+  ],
+  [
+   "dct",
+   true
+  ],
+  [
+   "empty_l",
+   false
+  ],
+  [
+   "none",
+   false
+  ],
+  [
+   "num",
+   true
+  ],
+  [
+   "missing",
+   false
+  ]
+ ]
+}

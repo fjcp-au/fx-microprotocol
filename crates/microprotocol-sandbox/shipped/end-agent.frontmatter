@@ -1,0 +1,12 @@
+# ---
+# description: "end this agent, your own work being done: it closes when this turn ends, so finish your reply, then it goes inactive and frees its slot. the conversation is kept, and mail to this agent starts it again. only for an agent another agent started, when its starter said its work is done, or when you reported done and nothing is queued. never while a reply you asked for is outstanding, and never if you are the agent the human is talking with. there is NO approval gate. it has no target: it ends only you. refused, with the reason, when you have unread mail, a shell command still running, or a restart pending. keep true: for an agent whose item has more rounds to come (a send-back, a fix): it ends the same way but is not archived, and mail to it starts it again. before calling it, write what outlives the job (MEMORY.md, the docs, the item). an ended agent is archived after an hour, and its $(tmp)/ is deleted then: hand back nothing that lives only there."
+# when: your work is done and your starter said you may end
+# asks-harness: end
+# args:
+#   - name: reason
+#     arg-type: string
+#     description: "optional, one line: why it ends, shown to the human"
+#   - name: keep
+#     arg-type: boolean
+#     description: "optional: end without being archived an hour later, for an agent whose item has more rounds to come"
+# ---

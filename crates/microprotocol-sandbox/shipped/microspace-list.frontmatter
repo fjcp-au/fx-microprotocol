@@ -1,0 +1,6 @@
+# ---
+# description: "list this macrospace's microspaces, under FXMacroscope."
+# when: you need the list of this macrospace's microspaces
+# asks-harness: line
+# args: []
+# ---

@@ -1,0 +1,28 @@
+# ---
+# description: grep the microspace's text files for a string or regex (read only; the file session's `grep`). returns `path:line` and the text per matching line (paths as `$/...`, long lines windowed around the match), up to `limit`. skips binary files, what `.gitignore` ignores and `.git/` unless `ignored`; a closing note names what the sandbox rules hide. refused outside the microspace.
+# when: you look for a string or pattern across the microspace's text files
+# args:
+#   - name: pattern
+#     arg-type: string
+#     required: true
+#     description: a fixed string, or a Rust regex when `regex` is true; matched within one line.
+#   - name: path
+#     arg-type: string
+#     description: folder or file to search (default the microspace root); absolute, relative, or rooted like `$/`.
+#   - name: glob
+#     arg-type: string
+#     description: only matching files (`*`, `**`, `?`, `[ab]`, `{md,txt}`); without `/` it matches the file name (`*.md`), with one the path below `path` (`docs/**/*.md`).
+#   - name: regex
+#     arg-type: boolean
+#     description: pattern is a regex (default false).
+#   - name: ignore_case
+#     arg-type: boolean
+#     description: ignore case (default false).
+#   - name: limit
+#     arg-type: integer
+#     description: max matching lines (default 100, cap 1000); a note says when cut.
+#   - name: ignored
+#     arg-type: boolean
+#     description: also search ignored files and `.git/` (default false).
+# timeout: 120
+# ---

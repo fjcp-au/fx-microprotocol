@@ -1,0 +1,7 @@
+# ---
+# description: "restart the mail mover, under FXMacroscope. the human is asked y/N."
+# when: the mail mover is stuck and must be restarted
+# asks-harness: line
+# approve: true
+# args: []
+# ---

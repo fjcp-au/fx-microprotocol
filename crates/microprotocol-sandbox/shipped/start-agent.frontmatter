@@ -1,0 +1,33 @@
+# ---
+# description: "start a new agent in a microspace of this macrospace (yours, or another), under FXMacroscope: a new conversation with the name and the provider and model (or the tier) you give, told who started it and its role, with `task` as its first message. NO approval gate: the harness caps the active agents of a microspace and refuses beyond it (the answer lists them: send the work to one by macromail instead), and refuses a name already taken. it can't be taken back: ^C or a timeout stops only the wait, so check list-agents --- do not start again. answers with the new agent's macromail address (CODE/NAME)."
+# when: you need another agent started
+# asks-harness: line
+# args:
+#   - name: microspace
+#     arg-type: string
+#     description: "the microspace: a macromail code (e.g. `arch`) or a path of the macrospace; omitted, your own"
+#   - name: name
+#     arg-type: string
+#     required: true
+#     description: "the new agent's name, and so its address CODE/NAME: short, descriptive, unique in the microspace"
+#   - name: provider
+#     arg-type: string
+#     description: "the provider (or shorthand) it runs on: one the microspace configures, as /provider takes it. required unless `tier` is given, which ignores it (the agent's own config picks the provider)"
+#   - name: model
+#     arg-type: string
+#     description: "the model it runs: one of that provider's, as /model takes it. required unless `tier` is given, which ignores it (the provider's model for the tier)"
+#   - name: tier
+#     arg-type: string
+#     description: "the tier the agent pins (large, medium, small or one the config defines): a harness that knows tiers starts it on the tier, so it follows a switch of the default provider, instead of pinning provider and model. give it and leave out `provider` and `model` (a tier pins the tier alone: they are ignored), or give those and no tier to pin them"
+#   - name: home
+#     arg-type: string
+#     description: "optional: the folder its package is made in, a directory of that microspace (relative to its root, e.g. `tools/fx-x/`): that package is its home, where it starts and where its turns end. omitted, the root"
+#   - name: role
+#     arg-type: string
+#     required: true
+#     description: "its role: any name (a `roles/<role>/` folder of a level, e.g. coding, review, tester; other is the default); coding means it writes and commits the repo's code (one per item)"
+#   - name: task
+#     arg-type: string
+#     required: true
+#     description: "its first message: everything it needs to begin (it knows nothing of your conversation)"
+# ---

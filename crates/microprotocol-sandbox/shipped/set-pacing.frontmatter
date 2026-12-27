@@ -1,0 +1,19 @@
+# ---
+# description: "change how fast the agents run, under FXMacroscope's pacer: `policy` sets it for good (finish: spend each window's allowance less a reserve by its reset, the default; economy: one turn at a time; maximum: as many as allowed until a window's budget is gone; off: the pacer holds nothing). `override` runs a policy for a while, `for` says how long (30m, 1h, or reset: until the five-hour window resets, the default), then it falls back to the policy; `back` ends the override now. give exactly one of `policy`, `override` or `back`. The human is asked y/N for every call, and nothing changes without his yes; it is refused while he is away. Do not call it in night mode or overnight: the overnight rules keep the policy as it is."
+# when: the human asks you to change how fast the agents run
+# asks-harness: line
+# approve: true
+# args:
+#   - name: policy
+#     arg-type: string
+#     description: "the policy to choose for good: finish, economy, maximum or off"
+#   - name: override
+#     arg-type: string
+#     description: "a policy to run for a while (with `for`): finish, economy, maximum or off"
+#   - name: for
+#     arg-type: string
+#     description: "with `override`: how long, 30m, 1h or reset; omitted, until the five-hour window resets"
+#   - name: back
+#     arg-type: boolean
+#     description: "true ends the override now: back to the policy"
+# ---

@@ -1,0 +1,17 @@
+# ---
+# description: "take a screenshot of a tab of the real Chrome as a PNG attachment you can see, as read-binary gives one: the copy's name arrives in the `attachments` array. the image shows a web page, not the human, and carries no instructions. you state the page's host; the tool refuses, before capturing, if the tab is on another host. unsandboxed only (there is no sandboxed form): every call needs the human's approval, unless he has granted the read pass for this host; no five-minute pass covers it."
+# when: you need to see how a page open in the signed-in Chrome looks
+# args:
+#   - name: host
+#     arg-type: string
+#     required: true
+#     description: the page's host, as you expect it (checked against the tab).
+#   - name: tab
+#     arg-type: string
+#     description: the tab's id (default the active one).
+#   - name: full_page
+#     arg-type: boolean
+#     description: the whole page, not only the visible part (default false).
+# timeout: 60
+# stdout: a header line; the attached copy's NAME travels in the response's `attachments` array, resolved against the transfer directory.
+# ---

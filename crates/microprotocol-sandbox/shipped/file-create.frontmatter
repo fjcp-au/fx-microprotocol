@@ -1,0 +1,14 @@
+# ---
+# description: create a new UTF-8 text file in the microspace (its folder must exist). refused when the file exists, outside the microspace, or where the sandbox rules forbid the write.
+# when: you create a new, empty or small text file in the microspace
+# args:
+#   - name: path
+#     arg-type: string
+#     required: true
+#     description: the new file (absolute, relative, or rooted, e.g. `$/`, `~/`, `$(macrospace)/`, `$(tmp)/`).
+#   - name: content
+#     arg-type: string
+#     required: true
+#     description: the file's whole content.
+# timeout: 30
+# ---

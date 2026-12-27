@@ -1,0 +1,12 @@
+# ---
+# description: "run one of the harness's slash commands, by its name in the commands table the harness sent; the toolbox offers each command under its own name and runs it through this built-in. The harness gates the call by the command's own gate class, so nothing here asks the human."
+# when: a slash command of the harness is to run
+# asks-harness: command
+# args:
+#   - name: command
+#     arg-type: string
+#     description: "the command's name, as the commands table lists it"
+#   - name: arguments
+#     arg-type: string
+#     description: "a JSON object, as text, matching the command's schema in the commands table; the built-in parses it and sends it as an object"
+# ---

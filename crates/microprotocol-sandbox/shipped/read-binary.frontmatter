@@ -1,0 +1,14 @@
+# ---
+# description: read a binary file (image, pdf, ...) as an attachment you can see; the copy's name arrives in the `attachments` array, not the text. capped at 3.75 MiB; `meta_only` reports type, size and sha without attaching.
+# when: you need to see an image, PDF or other binary file
+# args:
+#   - name: path
+#     arg-type: string
+#     required: true
+#     description: file path (absolute, relative, or rooted, e.g. `$/`, `~/`, `$(macrospace)/`, `$(tmp)/`).
+#   - name: meta_only
+#     arg-type: boolean
+#     description: report type, size and sha only (default false).
+# timeout: 60
+# stdout: a header line; the attached copy's NAME travels in the response's `attachments` array, resolved against the transfer directory.
+# ---

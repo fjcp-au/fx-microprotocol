@@ -1,0 +1,19 @@
+# ---
+# description: "render a web page in headless Chrome, its JavaScript run, and return it as markdown, paged like read-file. for pages a plain fetch-url returns empty or blocked. a fresh profile every time: no logins, no cookies. read only. needs Google Chrome; slower, up to 60 s. unsandboxed only (there is no sandboxed form): every call needs the human's approval."
+# when: a page needs JavaScript, or fetch-url returns it empty or blocked
+# args:
+#   - name: url
+#     arg-type: string
+#     required: true
+#     description: http/https URL.
+#   - name: offset
+#     arg-type: integer
+#     description: 1-based first line (default 1).
+#   - name: limit
+#     arg-type: integer
+#     description: max lines (default 500, cap 2000).
+#   - name: save_to
+#     arg-type: string
+#     description: "for a large result, a path, or a folder ending / (e.g. $(tmp)/): the whole result is saved there, and you get a note with the path, size and first lines (offset and limit are refused beside it)."
+# timeout: 120
+# ---

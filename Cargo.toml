@@ -1,0 +1,52 @@
+[workspace]
+resolver = "2"
+
+members = [
+    "crates/microprotocol",
+    "crates/microprotocol-log",
+    "crates/microprotocol-sandbox",
+    "crates/microprotocol-util",
+    "crates/microprotocol-testkit",
+]
+
+
+[workspace.package]
+rust-version = "1.87"
+edition      = "2021"
+version      = "8.59.2"
+license      = "MIT"
+repository   = "https://github.com/fjcp-au/fx-microprotocol"
+
+
+[workspace.dependencies]
+microprotocol         = { path = "crates/microprotocol" }
+microprotocol-log     = { path = "crates/microprotocol-log" }
+microprotocol-sandbox = { path = "crates/microprotocol-sandbox" }
+microprotocol-testkit = { path = "crates/microprotocol-testkit" }
+microprotocol-util    = { path = "crates/microprotocol-util" }
+
+libc       = "0.2"
+regex      = "1"
+sha2       = "0.11"
+tempfile   = "3"
+tracing    = "0.1"
+tracing-subscriber = { version = "0.3", default-features = false, features = ["registry", "std"] }
+yaml-rust2 = "0.13"
+
+rustix     = { version = "1", default-features = false, features = ["std", "fs"] }
+serde      = { version = "1", features = ["derive"       ] }
+serde_json = { version = "1", features = ["preserve_order"] }
+toml       = { version = "1", features = ["preserve_order"] }
+
+
+# less debug info keeps the build cache small; backtraces keep file and line (the test profile inherits dev)
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
+
+[profile.release]
+lto   = "thin"
+strip = true

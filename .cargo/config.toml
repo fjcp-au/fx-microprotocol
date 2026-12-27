@@ -1,0 +1,11 @@
+[build]
+rustflags = ["-D", "warnings"]
+# tmp/ is untracked (.gitignore): `mkdir tmp` once in a fresh clone, so a first build never has to create a top-level dir the sandbox may refuse
+target-dir = "tmp/target"
+
+[env]
+# the suffix of the packages the inside suite makes (debug builds only): the sandbox refuses any write at or under a `*.agent`.
+# The outside suite sets it to `.agent` in its own environment, to test the real one (the env var wins over this default)
+MICA_TEST_PACKAGE_SUFFIX = { value = ".agent-test", force = false }
+# xcrun's lookup cache: its default in /var/folders/ is denied by the sandbox
+xcrun_db = { value = "tmp/xcrun_db", relative = true }

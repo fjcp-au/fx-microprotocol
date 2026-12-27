@@ -1,0 +1,18 @@
+# ---
+# description: "show your progress beside your name in FXMacroscope and FXIsoscope: `done` of `total` steps, with a short `label`. when you start work with several steps (a plan's steps, test cases, files, repos, items), count them and call it with done=0; call it again as each step finishes; clear=true when the work is over or dropped. it survives across turns, so a plan that waits on mail keeps its bar; a bar with done == total is cleared when your turn ends. no approval needed; batch it with your other calls. leave out total for a step you can't count (label only)."
+# when: you start work with several steps, or finish one
+# asks-harness: progress
+# args:
+#   - name: done
+#     arg-type: integer
+#     description: the steps finished
+#   - name: total
+#     arg-type: integer
+#     description: "optional: the steps in all, at least 1; may grow if the plan grows"
+#   - name: label
+#     arg-type: string
+#     description: "optional, under 60 characters: what is being counted, e.g. `tests`, `wave 3 steps`"
+#   - name: clear
+#     arg-type: boolean
+#     description: "optional: remove it; the others are ignored"
+# ---

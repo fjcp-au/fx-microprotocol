@@ -1,0 +1,16 @@
+# ---
+# description: "search the web; returns ranked results (title, URL, snippet) as markdown. use it when you don't know the URL, then fetch-url one. a denied search names the [toolbox] rule. engine: MICA_WEB_SEARCH_ENGINE = 'exa' (default; key in credentials.toml [web-search]) or 'duckduckgo' (no key); MICA_WEB_SEARCH_URL overrides the endpoint."
+# when: you need information from the web and don't know the URL
+# args:
+#   - name: query
+#     arg-type: string
+#     required: true
+#     description: "natural-language query; Exa also takes 'like this page' URLs and domain: filters."
+#   - name: num
+#     arg-type: integer
+#     description: results (default 5, cap 10).
+# injected:
+#   - name: api_key
+#     source: credentials/web-search
+# timeout: 120
+# ---

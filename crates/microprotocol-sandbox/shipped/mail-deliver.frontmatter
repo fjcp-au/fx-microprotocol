@@ -1,0 +1,6 @@
+# ---
+# description: "send the mail you wrote now, without waiting for the mail mover, under FXMacroscope."
+# when: mail you sent should go out now, without waiting for the mail mover
+# asks-harness: line
+# args: []
+# ---

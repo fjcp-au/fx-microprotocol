@@ -1,0 +1,10 @@
+# ---
+# description: "make an agent of this microspace the one that gets its mail, under FXMacroscope. the human is asked y/N."
+# when: an agent of this microspace should be the one that gets its mail
+# asks-harness: line
+# approve: true
+# args:
+#   - name: agent
+#     arg-type: string
+#     description: "an agent of this microspace (NAME or CODE/NAME); omit for this agent"
+# ---

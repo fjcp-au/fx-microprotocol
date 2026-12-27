@@ -1,0 +1,20 @@
+# the release gate's profile: bound every test so a hang is named and killed, not awaited
+[profile.ci]
+slow-timeout   = { period = "30s", terminate-after = 4 }
+fail-fast      = false
+failure-output = "immediate-final"
+
+# the two test suites partition the whole suite by name: a test whose name starts with `outside_`
+# (the function's name, the last path segment; a module named `outside_...` does not count, e.g. `cage::tests::outside_seatbelt_accepts_the_profile`)
+# must run outside the sandbox and is in the outside suite; every other test is in the inside suite.
+# docs/testing.md names each outside test and why; .config/check-partition.sh checks the split
+
+# the inside suite: everything but the `outside_` tests; runs inside the sandbox
+[profile.inside]
+inherits       = "ci"
+default-filter = "not test(/(^|::)outside_[^:]*$/)"
+
+# the outside suite: the `outside_` tests (a nested sandbox, a TCP bind); runs outside the sandbox
+[profile.outside]
+inherits       = "ci"
+default-filter = "test(/(^|::)outside_[^:]*$/)"

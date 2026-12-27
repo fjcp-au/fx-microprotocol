@@ -1,0 +1,17 @@
+[package]
+name        = "microprotocol-log"
+description = "the suite's plain logs: the line, the levels, the file names and the shared writer (current.log, the rotate lock, midnight in the file's offset, 10 MiB, 30 days)"
+version.workspace      = true
+edition.workspace      = true
+rust-version.workspace = true
+license.workspace      = true
+
+[dependencies]
+libc               = { workspace = true }
+microprotocol-util = { workspace = true }
+tracing            = { workspace = true }
+tracing-subscriber = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }
+tempfile   = { workspace = true }

@@ -1,0 +1,9 @@
+# ---
+# description: "put every idle agent of a microspace to sleep, except this one, under FXMacroscope."
+# when: every other idle agent of a microspace should sleep
+# asks-harness: line
+# args:
+#   - name: microspace
+#     arg-type: string
+#     description: "the microspace, as microspace-list names it; omit for this one"
+# ---

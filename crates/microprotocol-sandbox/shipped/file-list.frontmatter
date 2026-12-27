@@ -1,0 +1,18 @@
+# ---
+# description: list a microspace folder (read only; the file session's `ls`). entries sorted, folders end in `/`, links show as `name -> target`; depth over 1 adds subfolders as paths below the folder. skips what `.gitignore` ignores and `.git/` unless `ignored`; a closing note names what the sandbox rules hide. refused outside the microspace.
+# when: you need to see what files and folders a microspace folder holds
+# args:
+#   - name: path
+#     arg-type: string
+#     description: the folder (default the microspace root); absolute, relative, or rooted like `$/`.
+#   - name: depth
+#     arg-type: integer
+#     description: levels to list (default 1, cap 10).
+#   - name: limit
+#     arg-type: integer
+#     description: max entries (default 500, cap 5000); a note says when cut.
+#   - name: ignored
+#     arg-type: boolean
+#     description: include ignored files and `.git/` (default false).
+# timeout: 60
+# ---

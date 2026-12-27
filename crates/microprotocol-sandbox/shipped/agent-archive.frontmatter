@@ -1,0 +1,10 @@
+# ---
+# description: "archive an agent's conversation, under FXMacroscope: its package moves into z_archive/."
+# when: an agent's conversation is finished and should be archived
+# asks-harness: line
+# args:
+#   - name: agent
+#     arg-type: string
+#     required: true
+#     description: "the agent: CODE/NAME, or NAME in this microspace"
+# ---

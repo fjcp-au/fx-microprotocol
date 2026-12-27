@@ -1,0 +1,35 @@
+name: ci
+
+# Started by hand only: Actions tab, "Run workflow".
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@1.99.0
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-nextest
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            tmp/target
+          key: cargo-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}
+          restore-keys: cargo-${{ runner.os }}-
+      - name: Make tmp
+        run: mkdir -p tmp
+      # a runner has no sandbox, so one job runs both suites; every test's result shows as it ends
+      - name: Inside tests
+        run: cargo nextest run --workspace --profile inside --status-level all --final-status-level fail
+      - name: Outside tests
+        run: cargo nextest run --workspace --profile outside --status-level all --final-status-level fail

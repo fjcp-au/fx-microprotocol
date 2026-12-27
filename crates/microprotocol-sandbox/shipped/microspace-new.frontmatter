@@ -1,0 +1,14 @@
+# ---
+# description: "make a new microspace in this macrospace, under FXMacroscope. the human is asked y/N."
+# when: you need a new microspace made in this macrospace
+# asks-harness: line
+# approve: true
+# args:
+#   - name: mail
+#     arg-type: string
+#     description: its macromail code, if it gets a mailbox
+#   - name: folder
+#     arg-type: string
+#     required: true
+#     description: the new microspace's folder, relative to the macrospace's root
+# ---

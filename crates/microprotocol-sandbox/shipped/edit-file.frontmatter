@@ -1,0 +1,27 @@
+# ---
+# description: "replace exact text in an existing file; far cheaper than write-file. each old_string must appear exactly once (add context to disambiguate; with `anchor`, exactly once among the anchored matches). give one old_string/new_string, or several in `edits`, applied in order in one atomic write (a failed edit writes nothing). `path` and `expected_sha` are required on every call, batch form too. the receipt returns the new sha, so edits chain without re-reading. change files with this tool, never with `sed -i`, `perl -pi` or a shell redirect: they have no sha check or receipt. to match whole lines or a line start or end, set `anchor` (no regex)."
+# when: you change part of an existing file, replacing exact text in it
+# args:
+#   - name: path
+#     arg-type: string
+#     required: true
+#     description: file path (absolute, relative, or rooted, e.g. `$/`, `~/`, `$(macrospace)/`, `$(tmp)/`).
+#   - name: old_string
+#     arg-type: string
+#     description: the exact text to replace (once in the file). single-edit form.
+#   - name: new_string
+#     arg-type: string
+#     description: the replacement (empty deletes). single-edit form.
+#   - name: anchor
+#     arg-type: string
+#     description: "where old_string must sit in its line: `line_start`, `line_end` or `whole_line` (like sed's `^` and `$`, with the exactly-once rule over those matches). single-edit form; in `edits` give it per edit."
+#   - name: edits
+#     arg-type: array
+#     items: {type: object, properties: {old_string: {type: string, description: exact text to replace (once in the file at that point).}, new_string: {type: string, description: the replacement (empty deletes).}, anchor: {type: string, enum: [line_start, line_end, whole_line], description: where old_string must sit in its line (as the single form's anchor).}}, required: [old_string, new_string]}
+#     description: "batch form: {old_string, new_string, optional anchor} edits, applied in order. not with old_string/new_string."
+#   - name: expected_sha
+#     arg-type: string
+#     required: true
+#     description: sha256 prefix (12 hex) of the file's current content, from read-file or the last receipt.
+# timeout: 120
+# ---

@@ -1,0 +1,10 @@
+# The release gate's facts for this repo; the script is the global release-gate
+min-lines       = 96
+changes         = "committed"
+# the nextest profiles of the two suites: inside the sandbox (the plain call) and outside it (the -unsandboxed twin)
+inside-profile  = "inside"
+outside-profile = "outside"
+workspace-wide  = ["Cargo.toml", "Cargo.lock", ".cargo/", ".config/", "rust-toolchain", "rust-toolchain.toml"]
+dependents      = "metadata"
+quick-args      = ["--no-tests", "pass"]
+full-args       = ["--ignore-filename-regex", "microprotocol-testkit"]

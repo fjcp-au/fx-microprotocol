@@ -1,0 +1,31 @@
+# ---
+# description: read a text file with line numbers, up to `limit` lines from 1-based `offset`, long lines clipped, binary files detected, a paging hint when more remains. prefer it to cat, and to `sed -n` for line ranges, text around a match, or a file at a git revision.
+# when: you need to read a text file, or part of one, with line numbers
+# args:
+#   - name: path
+#     arg-type: string
+#     required: true
+#     description: file path (absolute, relative, or rooted, e.g. `$/`, `~/`, `$(macrospace)/`, `$(tmp)/`).
+#   - name: offset
+#     arg-type: integer
+#     description: 1-based first line (default 1).
+#   - name: limit
+#     arg-type: integer
+#     description: max lines (default 500, cap 2000).
+#   - name: lines
+#     arg-type: string
+#     description: one or more line ranges, comma-separated, e.g. "120-180, 300-320, 400" (a single line) or "900-" (to the end); not with `offset` or `limit`; with `pattern`, only these ranges are searched; at most 2000 lines in all.
+#   - name: pattern
+#     arg-type: string
+#     description: a regular expression (Rust's regex syntax; case-sensitive, `(?i)` for not) matched line by line; each match comes back with `context` lines either side; not with `offset` or `limit`.
+#   - name: context
+#     arg-type: integer
+#     description: lines either side of a `pattern` match (default 3, cap 50).
+#   - name: rev
+#     arg-type: string
+#     description: a git revision (`main`, `HEAD~2`); read the file as it is in that commit, through the repository that holds `path`, whether or not it exists in the working tree; works with `lines`, `pattern`, `offset` and `limit`; the path's read rule still applies.
+#   - name: force
+#     arg-type: boolean
+#     description: return the text even when it is unchanged since your last read of this range (default false).
+# timeout: 120
+# ---
