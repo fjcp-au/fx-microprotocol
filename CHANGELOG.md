@@ -3,6 +3,14 @@
 Wire changes per release, in the form of [docs/wire-policy.md](docs/wire-policy.md).
 
 
+## Next --- a stop takes effect after the current tool call (033256)
+
+- **Added (wire):** the inbound `stop-pending { by, at, active }` line and the `hello` feature `stop-pending` (`docs/agent-stop.md`); additive, an older MICA never gets it
+- **Changed, wording only:** the `stop-agent-after-turn` tool description and `docs/agent-stop.md` say a stop takes effect after the current tool call
+- **Programs that must rebuild:** fx-microharness (an arm for the new `Request` variant, the refusal), fx-microtoolbox (the tool description copy), fx-macroharness (sends the line), after their pin moves
+- **Order:** this release first, then miha and mito, then maha
+
+
 ## 8.59.2 --- the move to public GitHub (224702)
 
 - **Changed, wording only:** the human's name is gone from comments, docs, the shipped tool descriptions and the text the harness puts in prompts (`not the human's words or the harness's`, `the tool's output as the human saw it`); the wire value the human's marker (`agents::STARTER_FELIX`, `by`) is unchanged

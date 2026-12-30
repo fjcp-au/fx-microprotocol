@@ -1,4 +1,4 @@
-# Stopping an agent after its turn
+# Stopping an agent after its current tool call
 
 Since v7.1.0. The design is fx-agents-arch's `docs/2026-11-29-agent-states-design.md`.
 
@@ -9,7 +9,7 @@ It leaves to others what the macro harness does with a stop (the book, mail, the
 
 ## The idea
 
-- **Stop an agent when its turn ends,** not mid-turn
+- **A stop takes effect after the agent's current tool call ends,** not at the end of its turn (see "Reaching a running agent")
 - **A stopped agent takes no more lines** until a `carry-on`, or a line the human types
 - **Not a new state:** `AgentState` is unchanged, so an older app shows a stopped agent as idle
 - **The summary says so:** a `stop` field, absent when there is none
@@ -71,6 +71,23 @@ MICA   ──  ui {type: "stop-after-turn", req, agent}  ──▶  macro harnes
 - **The human's own stop** is lifted with no warning and no note
 
 
+## Reaching a running agent
+
+```
+macro harness  ──  {type: "stop-pending", by, at, active}  ──▶  MICA
+```
+
+- **`stop-pending { by, at, active }`:** `active: true` says a stop is pending; `active: false` withdraws it
+  - a carry-on, or the stop reaching `stopped`, withdraws it
+  - `by` and `at` are the `stop` field's
+- **Opt-in:** sent only to a MICA whose `hello` names `stop-pending` (`ui_events::HELLO_FEATURE_STOP_PENDING`); no answer
+- **A pending MICA** starts no further tool call and answers each with "not run: stopped by X at T"
+  - a call already running finishes and keeps its result
+  - the agent sees the refusal and reports the stop
+- **Sent again** when the session reconnects while the stop is pending
+- **An older MICA** skips the line and ends the stopped turn at its end, as before
+
+
 ## Older readers
 
 - **An older app** ignores `stop` and shows the agent as idle
@@ -80,5 +97,5 @@ MICA   ──  ui {type: "stop-after-turn", req, agent}  ──▶  macro harnes
 
 ## Fixtures
 
-- The `stop-after-turn`, `carry-on` and `stop-answer` lines of `docs/protocol-catalog.jsonl`
+- The `stop-after-turn`, `carry-on`, `stop-answer` and `stop-pending` lines of `docs/protocol-catalog.jsonl`
 - The tests in `agents.rs`

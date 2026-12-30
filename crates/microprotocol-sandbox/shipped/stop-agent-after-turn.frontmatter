@@ -1,5 +1,5 @@
 # ---
-# description: "stop an agent of this macrospace when its current turn ends, under FXMacroscope: it finishes the turn, then takes no more mail or messages until it is let carry on (carry-on-agent, by whoever stopped it) or the human types to it. your own address is allowed: you stop after this turn. the harness decides who may stop whom and refuses the rest; an agent already stopped stays stopped by whoever stopped it first."
+# description: "stop an agent of this macrospace after its current tool call ends, under FXMacroscope: a call already running finishes, then it makes no more calls and reports the stop, and takes no more mail or messages until it is let carry on (carry-on-agent, by whoever stopped it) or the human types to it. your own address is allowed: you stop after this turn. the harness decides who may stop whom and refuses the rest; an agent already stopped stays stopped by whoever stopped it first."
 # when: an agent should take no more work after its turn
 # asks-harness: line
 # args:

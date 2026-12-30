@@ -295,7 +295,7 @@ pub struct Stop {
 pub const STOP_CAUSE_RED_ALERT: &str = "red-alert";
 
 /// the harness protocol line `{"type":"stop-after-turn","agent":"arch/engineer"}`, a client to the macro
-/// harness: stop `agent` once its turn ends. It has no answer: the `stop` of the agent's summary
+/// harness: stop `agent` once its current tool call ends. It has no answer: the `stop` of the agent's summary
 /// follows. A MICA's `ui_events::Event::StopAfterTurn` is answered
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(tag = "type", rename = "stop-after-turn")]

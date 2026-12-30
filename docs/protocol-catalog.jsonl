@@ -186,6 +186,7 @@
 {"case": "catalog", "dir": "in", "wire": {"type": "agents", "req": "toolu_01L", "agents": [{"name": "arch", "address": "arch/arch", "starter": "felix", "role": "design", "provider": "anthropic/opus", "state": "idle", "started": "2026-11-19 14:30:00+11:00"}, {"name": "review-carplay", "address": "arch/review-carplay", "starter": "arch/arch", "role": "review", "provider": "anthropic/sonnet", "state": "working"}]}}
 {"case": "catalog", "dir": "in", "wire": {"type": "urgent-mail", "text": "[urgent mail from arch: \"Stop: rows 10-40 are taken\" (20261122050312-arch-mitp). Read it now (fx-macromail read --message 20261122050312-arch-mitp), then decide whether to change course before your next step.]", "ids": ["20261122050312-arch-mitp"]}}
 {"case": "catalog", "dir": "in", "wire": {"type": "harness-event", "text": "FXMacroscope started at 2026-12-03 09:00:00+11:00, after a quit at 2026-12-03 08:59:10+11:00"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "stop-pending", "by": "felix", "at": "2026-12-30 12:03:00+11:00", "active": true}}
 {"case": "catalog", "dir": "in", "wire": {"type": "line", "text": "Check the build.", "origin": "schedule", "reminder": "20261202090000-k3f9"}}
 {"case": "catalog", "dir": "out", "wire": {"type": "agent-progress", "progress": {"done": 3, "total": 7, "label": "tests", "at": "2026-11-22 13:20:00+08:00"}}}
 {"case": "catalog", "dir": "out", "wire": {"type": "agent-progress", "progress": {"done": 0, "label": "reading the design", "at": "2026-11-22 13:21:00+08:00"}}}

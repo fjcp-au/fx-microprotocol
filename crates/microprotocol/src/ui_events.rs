@@ -145,6 +145,12 @@ pub const HELLO_FEATURE_RENAME_AGENT: &str = "rename-agent";
 /// (docs/harness-event.md)
 pub const HELLO_FEATURE_HARNESS_EVENT: &str = "harness-event";
 
+/// the `hello` line's `features` (since the next release): MICA takes the
+/// inbound `stop-pending` line; a harness sends it only to a MICA that names
+/// it (an older MICA skips the line and keeps ending a stopped turn at its
+/// end) (docs/agent-stop.md)
+pub const HELLO_FEATURE_STOP_PENDING: &str = "stop-pending";
+
 /// the `hello` line's `features` (since v6.12.0): MICA keeps the stay-awake flag
 /// (`/stay-awake`, `/allow-sleep`), sends it in `meta-changed` as `stay_awake`,
 /// and does not go away (asleep) while it is set; a harness sets `can_stay_awake`
@@ -1351,6 +1357,18 @@ pub enum Request {
     /// `[harness: TEXT]` (docs/harness-event.md)
     HarnessEvent {
         text: String,
+    },
+    /// a stop of this agent is pending (`active: true`) or withdrawn
+    /// (`active: false`: a carry-on, or the stop reached `stopped`): written by
+    /// the harness at any time, to a MICA whose `hello` names `stop-pending`
+    /// (`HELLO_FEATURE_STOP_PENDING`); it gets no answer. While it is pending the
+    /// MICA starts no further tool call and the agent reports the stop; a call
+    /// already running finishes. `by` and `at` are the stop's, as in the `stop`
+    /// summary field (docs/agent-stop.md)
+    StopPending {
+        by: String,
+        at: String,
+        active: bool,
     },
     /// rename the current conversation (the agent that is running) to `name`,
     /// as `/rename-agent` does: written by the harness at any time, to a MICA

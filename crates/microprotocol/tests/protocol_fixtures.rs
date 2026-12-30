@@ -137,6 +137,7 @@ fn ungated_type(request: &Request) -> &'static str {
         Request::Agents { .. } => "agents",
         Request::UrgentMail { .. } => "urgent-mail",
         Request::HarnessEvent { .. } => "harness-event",
+        Request::StopPending { .. } => "stop-pending",
         Request::McpToken { .. } => "mcp-token",
         Request::WorkerDue { .. } => "worker-due",
         Request::WorkerScheduled { .. } => "worker-scheduled",
@@ -162,12 +163,12 @@ const OUT_TYPES: [&str; 68] = [
     "blank-line", "conversation-changed", "provider-changed", "cwd-changed", "agent-progress", "meta-changed", "limit", "open-file-viewer", "open-file-editor", "conversation-deleted", "restart-requested", "switch-requested", "agent-renamed",
     "view-input", "file-moved", "shell-run", "shell-wait", "shell-interrupt", "start-agent", "list-agents", "approval-declined", "usage", "context-status", "usage-limits", "usage-spend", "worker", "worker-schedule", "worker-cancel", "harness-workers", "pacing", "pacing-set", "stop-after-turn", "carry-on", "red-alert", "agent-command", "emergency-on", "emergency-off", "claude-accounts", "prompt", "approve", "reply", "shell", "prepare-cold-result",
 ];
-const IN_TYPES: [&str; 40] = ["mcp-token", "prompt-scheduled", "prompt-cancelled", "prompt-refused", "line", "pause", "unpause", "quit", "decision", "answer", "shell", "interrupted", "interrupt", "interrupt (bare)", "eof", "replay",
+const IN_TYPES: [&str; 41] = ["mcp-token", "prompt-scheduled", "prompt-cancelled", "prompt-refused", "line", "pause", "unpause", "quit", "decision", "answer", "shell", "interrupted", "interrupt", "interrupt (bare)", "eof", "replay",
                               "replay-more", "harness", "editors", "view-event", "file-moved",
-                              "shell-result", "shell-refused", "agent-started", "start-refused", "agents", "urgent-mail", "harness-event", "rename-agent",
+                              "shell-result", "shell-refused", "agent-started", "start-refused", "agents", "urgent-mail", "harness-event", "stop-pending", "rename-agent",
                               "worker-due", "worker-scheduled", "worker-cancelled", "worker-refused", "place", "pacing-answer", "stop-answer", "agent-command-result", "emergency-result", "shells-resumed", "prepare-cold"];
-const UNGATED_TYPES: [&str; 29] = ["mcp-token", "prompt-scheduled", "prompt-cancelled", "prompt-refused", "replay", "replay-more", "harness", "editors", "view-event", "file-moved", "shell-result", "shell-refused",
-                               "agent-started", "start-refused", "agents", "urgent-mail", "harness-event", "rename-agent",
+const UNGATED_TYPES: [&str; 30] = ["mcp-token", "prompt-scheduled", "prompt-cancelled", "prompt-refused", "replay", "replay-more", "harness", "editors", "view-event", "file-moved", "shell-result", "shell-refused",
+                               "agent-started", "start-refused", "agents", "urgent-mail", "harness-event", "stop-pending", "rename-agent",
                                "worker-due", "worker-scheduled", "worker-cancelled", "worker-refused", "place", "pacing-answer", "stop-answer", "agent-command-result", "emergency-result", "shells-resumed", "prepare-cold"];
 const REQUEST_TYPES: [&str; 4] = ["prompt", "approve", "reply", "shell"];
 
@@ -511,6 +512,26 @@ fn place_notes_show_in_the_turn_context_notes() {
     assert_eq!(microprotocol::context::notes(&context), vec!["[resumed: a; b]".to_string(), line.to_string()]);
     let gone = "[place: no longer shared]";
     assert_eq!(microprotocol::context::notes(gone), vec![gone.to_string()]);
+}
+
+#[test]
+fn stop_pending_is_an_inbound_line_with_no_answer() {
+    let line = r#"{"type":"stop-pending","by":"felix","at":"2026-12-30 12:03:00+11:00","active":true}"#;
+    let request: Request = serde_json::from_str(line).unwrap();
+    let Request::StopPending { by, at, active } = &request else { panic!("{request:?}") };
+    assert!(by == "felix" && at.starts_with("2026-12-30") && *active);
+    assert_eq!(serde_json::to_string(&request).unwrap(), line);
+    // withdrawn
+    let off = line.replace("true", "false");
+    assert!(matches!(serde_json::from_str::<Request>(&off).unwrap(), Request::StopPending { active: false, .. }));
+    // an unknown `active` value is refused, and each field is needed
+    assert!(serde_json::from_str::<Request>(&line.replace("true", "\"maybe\"")).is_err());
+    assert!(serde_json::from_str::<Request>(&line.replace("true", "null")).is_err());
+    assert!(serde_json::from_str::<Request>(r#"{"type":"stop-pending","by":"felix","at":"x"}"#).is_err());
+    // it is no harness line, and no gate reply
+    assert!(!request.harness_offers(microprotocol::ui_events::HARNESS_FEATURE_VIEWER));
+    assert!(serde_json::from_str::<GateReply>(line).is_err());
+    assert_eq!(microprotocol::ui_events::HELLO_FEATURE_STOP_PENDING, "stop-pending");
 }
 
 #[test]
@@ -1073,6 +1094,9 @@ const REQUIRED_FIELDS: &[(&str, &str)] = &[
     ("in:start-refused", "req"),
     ("in:urgent-mail", "text"),
     ("in:harness-event", "text"),
+    ("in:stop-pending", "active"),
+    ("in:stop-pending", "at"),
+    ("in:stop-pending", "by"),
     ("in:mcp-token", "server"),
     ("in:mcp-token", "state"),
     ("in:shell", "code"),
