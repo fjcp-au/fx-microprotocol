@@ -3,7 +3,7 @@
 Wire changes per release, in the form of [docs/wire-policy.md](docs/wire-policy.md).
 
 
-## Next --- a stop takes effect after the current tool call (033256)
+## 8.60.0 --- a stop takes effect after the current tool call (033256)
 
 - **Added (wire):** the inbound `stop-pending { by, at, active }` line and the `hello` feature `stop-pending` (`docs/agent-stop.md`); additive, an older MICA never gets it
 - **Changed, wording only:** the `stop-agent-after-turn` tool description and `docs/agent-stop.md` say a stop takes effect after the current tool call

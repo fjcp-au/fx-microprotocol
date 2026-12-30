@@ -190,7 +190,7 @@ checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 
 [[package]]
 name = "microprotocol"
-version = "8.59.2"
+version = "8.60.0"
 dependencies = [
  "libc",
  "microprotocol-sandbox",
@@ -206,7 +206,7 @@ dependencies = [
 
 [[package]]
 name = "microprotocol-log"
-version = "8.59.2"
+version = "8.60.0"
 dependencies = [
  "libc",
  "microprotocol-util",
@@ -218,7 +218,7 @@ dependencies = [
 
 [[package]]
 name = "microprotocol-sandbox"
-version = "8.59.2"
+version = "8.60.0"
 dependencies = [
  "microprotocol-util",
  "regex",
@@ -232,7 +232,7 @@ dependencies = [
 
 [[package]]
 name = "microprotocol-testkit"
-version = "8.59.2"
+version = "8.60.0"
 dependencies = [
  "libc",
  "microprotocol-sandbox",
@@ -244,7 +244,7 @@ dependencies = [
 
 [[package]]
 name = "microprotocol-util"
-version = "8.59.2"
+version = "8.60.0"
 dependencies = [
  "libc",
  "rustix",
